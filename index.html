@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pet Virtual | Adote seu bichinho</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 1. Cabeçalho com a marca -->
+    <header class="topo">
+
+        <div class="topo-conteudo">
+
+            <span class="marca">
+                Pet <strong>Virtual</strong>
+            </span>
+
+            <span class="topo-info">
+                Adote, cuide e acompanhe
+            </span>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- 2. Apresentação do jogo -->
+        <section class="apresentacao">
+
+            <p class="selo">
+                Projeto em HTML, CSS e Python
+            </p>
+
+            <h1>
+                Adote seu <span class="destaque">pet virtual</span>
+            </h1>
+
+            <p>
+                Escolha um nome, um tipo e uma cor. Depois é com você:
+                alimente, brinque, dê banho e coloque para dormir.
+                Se esquecer dele, as necessidades caem com o tempo.
+            </p>
+
+        </section>
+
+        <!-- 3. Formulário de adoção -->
+        <form class="adocao" method="post" action="/adotar">
+
+            {{MENSAGEM}}
+
+            <label class="rotulo" for="nome">
+                Nome do pet
+            </label>
+
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                value="{{NOME}}"
+                maxlength="15"
+                placeholder="Ex.: Pipoca"
+                required
+            >
+
+            <!-- Escolha do tipo de pet -->
+            <fieldset>
+
+                <legend class="rotulo">Tipo</legend>
+
+                <div class="opcoes-tipo">
+
+                    <!-- Gatinho -->
+                    <input
+                        type="radio"
+                        id="gato"
+                        name="tipo"
+                        value="gato"
+                        checked
+                    >
+
+                    <label for="gato" class="cartao-tipo">
+
+                        <span class="vitrine">
+
+                            <span class="pet gato verde feliz mini">
+
+                                <span class="cauda"></span>
+                                <span class="orelha esquerda"></span>
+                                <span class="orelha direita"></span>
+
+                                <span class="corpo">
+
+                                    <span class="olho esquerdo"></span>
+                                    <span class="olho direito"></span>
+                                    <span class="focinho"></span>
+                                    <span class="nariz"></span>
+                                    <span class="boca"></span>
+                                    <span class="dentes"></span>
+                                    <span class="bigode esquerdo"></span>
+                                    <span class="bigode direito"></span>
+
+                                </span>
+
+                                <span class="pata esquerda"></span>
+                                <span class="pata direita"></span>
+
+                            </span>
+
+                        </span>
+
+                        Gatinho
+
+                    </label>
+
+                    <!-- Coelho -->
+                    <input
+                        type="radio"
+                        id="coelho"
+                        name="tipo"
+                        value="coelho"
+                    >
+
+                    <label for="coelho" class="cartao-tipo">
+
+                        <span class="vitrine">
+
+                            <span class="pet coelho rosa feliz mini">
+
+                                <span class="cauda"></span>
+                                <span class="orelha esquerda"></span>
+                                <span class="orelha direita"></span>
+
+                                <span class="corpo">
+
+                                    <span class="olho esquerdo"></span>
+                                    <span class="olho direito"></span>
+                                    <span class="focinho"></span>
+                                    <span class="nariz"></span>
+                                    <span class="boca"></span>
+                                    <span class="dentes"></span>
+                                    <span class="bigode esquerdo"></span>
+                                    <span class="bigode direito"></span>
+
+                                </span>
+
+                                <span class="pata esquerda"></span>
+                                <span class="pata direita"></span>
+
+                            </span>
+
+                        </span>
+
+                        Coelho
+
+                    </label>
+
+                    <!-- Ursinho -->
+                    <input
+                        type="radio"
+                        id="urso"
+                        name="tipo"
+                        value="urso"
+                    >
+
+                    <label for="urso" class="cartao-tipo">
+
+                        <span class="vitrine">
+
+                            <span class="pet urso laranja feliz mini">
+
+                                <span class="cauda"></span>
+                                <span class="orelha esquerda"></span>
+                                <span class="orelha direita"></span>
+
+                                <span class="corpo">
+
+                                    <span class="olho esquerdo"></span>
+                                    <span class="olho direito"></span>
+                                    <span class="focinho"></span>
+                                    <span class="nariz"></span>
+                                    <span class="boca"></span>
+                                    <span class="dentes"></span>
+                                    <span class="bigode esquerdo"></span>
+                                    <span class="bigode direito"></span>
+
+                                </span>
+
+                                <span class="pata esquerda"></span>
+                                <span class="pata direita"></span>
+
+                            </span>
+
+                        </span>
+
+                        Ursinho
+
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <!-- Escolha da cor -->
+            <fieldset>
+
+                <legend class="rotulo">Cor</legend>
+
+                <div class="opcoes-cor">
+
+                    <input
+                        type="radio"
+                        id="verde"
+                        name="cor"
+                        value="verde"
+                        checked
+                    >
+
+                    <label for="verde" class="amostra verde">
+                        Verde
+                    </label>
+
+                    <input
+                        type="radio"
+                        id="rosa"
+                        name="cor"
+                        value="rosa"
+                    >
+
+                    <label for="rosa" class="amostra rosa">
+                        Rosa
+                    </label>
+
+                    <input
+                        type="radio"
+                        id="azul"
+                        name="cor"
+                        value="azul"
+                    >
+
+                    <label for="azul" class="amostra azul">
+                        Azul
+                    </label>
+
+                    <input
+                        type="radio"
+                        id="laranja"
+                        name="cor"
+                        value="laranja"
+                    >
+
+                    <label for="laranja" class="amostra laranja">
+                        Laranja
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <!-- Botão de adoção -->
+            <button type="submit" class="botao">
+                Adotar meu pet
+            </button>
+
+        </form>
+
+        <!-- 4. Como funciona -->
+        <section class="regras">
+
+            <h2>Como cuidar</h2>
+
+            <ul>
+
+                <li>
+                    <strong>Alimentar</strong> enche a barriga.
+                </li>
+
+                <li>
+                    <strong>Brincar</strong> diverte, mas cansa.
+                </li>
+
+                <li>
+                    <strong>Banho</strong> deixa tudo limpinho.
+                </li>
+
+                <li>
+                    <strong>Dormir</strong> recupera a energia.
+                </li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <!-- 5. Rodapé -->
+    <footer class="rodape">
+
+        <p>
+            Pet Virtual | Projeto de portfólio do Curso Técnico de
+            Desenvolvimento de Sistemas
+        </p>
+
+        <p>
+            Feito com HTML, CSS e Python. Nenhum dado é salvo.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

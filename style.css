@@ -1,0 +1,1347 @@
+/* =========================================
+   PET VIRTUAL
+   Visual do site e desenho do pet
+   ========================================= */
+
+
+/* 1. VARIÁVEIS DE COR */
+:root {
+    --roxo: #6c4ab6;
+    --roxo-escuro: #3d2470;
+    --rosa: #ff6f91;
+    --amarelo: #ffd166;
+    --texto: #2b2d42;
+    --texto-suave: #6b6880;
+    --fundo: #f6f3ff;
+    --cartao: #ffffff;
+    --borda: #e3dcf5;
+    --sombra: 0 12px 30px rgba(61, 36, 112, 0.12);
+}
+
+
+/* 2. BASE DA PÁGINA */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+h1,
+h2 {
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+
+/* 3. CABEÇALHO COM FLEXBOX */
+.topo {
+    background: var(--roxo-escuro);
+    color: #ffffff;
+}
+
+.topo-conteudo {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca {
+    font-size: 1.4rem;
+}
+
+.marca strong {
+    color: var(--amarelo);
+}
+
+.topo-info {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+
+/* 4. APRESENTAÇÃO DA PÁGINA DE ADOÇÃO */
+.apresentacao {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 28px;
+}
+
+.apresentacao h1 {
+    font-size: 2.6rem;
+    color: var(--roxo-escuro);
+}
+
+.destaque {
+    color: var(--rosa);
+}
+
+.selo {
+    display: inline-block;
+    background: #ece4ff;
+    color: var(--roxo);
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 4px 14px;
+    border-radius: 99px;
+}
+
+
+/* 5. FORMULÁRIO DE ADOÇÃO */
+.adocao {
+    background: var(--cartao);
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+}
+
+.rotulo {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 2px solid var(--borda);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--roxo);
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+/* Esconde a bolinha do radio: o cartão faz o papel */
+.opcoes-tipo input,
+.opcoes-cor input {
+    position: absolute;
+    opacity: 0;
+}
+
+.opcoes-tipo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.cartao-tipo {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    padding: 12px 8px;
+    border: 2px solid var(--borda);
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.vitrine {
+    display: block;
+    height: 96px;
+    margin-bottom: 6px;
+}
+
+.opcoes-cor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.amostra {
+    padding: 8px 16px 8px 40px;
+    border: 2px solid var(--borda);
+    border-radius: 99px;
+    cursor: pointer;
+    position: relative;
+}
+
+/* A bolinha colorida antes do nome da cor */
+.amostra::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    margin-top: -11px;
+    border-radius: 50%;
+    background: var(--cor-pet);
+}
+
+/* Opção marcada */
+.opcoes-tipo input:checked + label,
+.opcoes-cor input:checked + label {
+    border-color: var(--roxo);
+    background: #f1ebff;
+}
+
+.opcoes-tipo input:focus + label,
+.opcoes-cor input:focus + label {
+    outline: 3px solid var(--amarelo);
+}
+
+
+/* 6. BOTÕES */
+.botao,
+.acoes button {
+    font: inherit;
+    font-weight: bold;
+    color: #ffffff;
+    background: var(--roxo);
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.botao {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.botao:hover,
+.acoes button:hover {
+    background: var(--roxo-escuro);
+    transform: translateY(-2px);
+}
+
+
+/* 7. REGRAS DO JOGO */
+.regras {
+    max-width: 640px;
+    margin: 28px auto 0;
+}
+
+.regras ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.regras li {
+    background: var(--cartao);
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--borda);
+}
+
+
+/* 8. PAINEL DO PET COM GRID */
+.painel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.diario {
+    grid-column: 1 / -1;
+}
+
+.ficha,
+.diario {
+    background: var(--cartao);
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+}
+
+
+/* 9. CENÁRIO DE DIA E DE NOITE */
+.cenario {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 28px 20px 0;
+    min-height: 460px;
+    border-radius: 24px;
+    background: linear-gradient(#bfe3ff, #eaf6ff);
+    box-shadow: var(--sombra);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cenario.noite {
+    background: linear-gradient(#1d2450, #3d4a85);
+}
+
+/* Estrelas */
+.cenario.noite::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow:
+        60px 30px #fff,
+        150px 10px #fff,
+        250px 50px #fff,
+        330px 20px #fff,
+        110px 90px #fff,
+        290px 110px #fff;
+}
+
+.chao {
+    width: calc(100% + 40px);
+    height: 56px;
+    background: #9ed49a;
+    border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+}
+
+.noite .chao {
+    background: #35604c;
+}
+
+/* Balão de fala */
+.fala {
+    position: relative;
+    background: #ffffff;
+    padding: 10px 18px;
+    border-radius: 18px;
+    font-weight: bold;
+    margin: 0 0 auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.fala::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    margin-left: -10px;
+    border: 10px solid transparent;
+    border-bottom: 0;
+    border-top-color: #ffffff;
+}
+
+
+/* 10. O PET DESENHADO COM CSS */
+.pet {
+    position: relative;
+    display: block;
+    font-size: 12px;
+    width: 20em;
+    height: 20em;
+    margin-bottom: -0.5em;
+}
+
+/* Fases: o tamanho muda pelo font-size */
+.pet.filhote {
+    font-size: 9px;
+}
+
+.pet.jovem {
+    font-size: 10.5px;
+}
+
+.pet.mini {
+    font-size: 4.6px;
+    margin: 0 auto;
+}
+
+/* Cores do pet */
+.verde {
+    --cor-pet: #7bd389;
+}
+
+.rosa {
+    --cor-pet: #f7a1c4;
+}
+
+.azul {
+    --cor-pet: #7cc4f5;
+}
+
+.laranja {
+    --cor-pet: #ffb067;
+}
+
+.corpo {
+    position: absolute;
+    left: 1em;
+    bottom: 0;
+    width: 18em;
+    height: 15em;
+    background: var(--cor-pet);
+    border-radius: 50% 50% 46% 46% / 56% 56% 44% 44%;
+    box-shadow: inset -1.2em -1.2em 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Partes comuns: orelhas, rabo e patinhas */
+.orelha,
+.cauda {
+    position: absolute;
+    background: var(--cor-pet);
+}
+
+.orelha::after {
+    content: "";
+    position: absolute;
+}
+
+.pata {
+    position: absolute;
+    bottom: -0.4em;
+    width: 4em;
+    height: 2.4em;
+    background: var(--cor-pet);
+    border-radius: 50%;
+    box-shadow: inset 0 -0.5em 0 rgba(0, 0, 0, 0.1);
+}
+
+.pata.esquerda {
+    left: 4.5em;
+}
+
+.pata.direita {
+    right: 4.5em;
+}
+
+/* Olhos com brilho */
+.olho {
+    position: absolute;
+    top: 5.5em;
+    width: 2.2em;
+    height: 2.8em;
+    background: var(--texto);
+    border-radius: 50%;
+}
+
+.olho.esquerdo {
+    left: 5em;
+}
+
+.olho.direito {
+    right: 5em;
+}
+
+.olho::after {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 0.5em;
+    width: 0.8em;
+    height: 0.8em;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.bochecha {
+    position: absolute;
+    top: 8.6em;
+    width: 2.4em;
+    height: 1.4em;
+    background: #ff8fab;
+    opacity: 0.6;
+    border-radius: 50%;
+}
+
+.bochecha.esquerda {
+    left: 2.6em;
+}
+
+.bochecha.direita {
+    right: 2.6em;
+}
+
+/* Nariz padrão */
+.nariz {
+    position: absolute;
+    top: 7.7em;
+    left: 50%;
+    width: 1.4em;
+    height: 1em;
+    margin-left: -0.7em;
+    background: #ff7a9a;
+    border-radius: 50%;
+}
+
+/* Focinho, dentes e bigodes */
+.focinho,
+.dentes,
+.bigode {
+    display: none;
+    position: absolute;
+}
+
+/* Boca padrão */
+.boca {
+    position: absolute;
+    top: 8.9em;
+    left: 50%;
+    width: 3.6em;
+    height: 1.8em;
+    margin-left: -1.8em;
+    border: 0.4em solid var(--texto);
+    border-top: 0;
+    border-radius: 0 0 3em 3em;
+}
+
+
+/* 11. CADA TIPO DE PET */
+
+/* GATINHO: orelhas pontudas, listras, bigodes e rabo */
+.gato .orelha {
+    top: 1.4em;
+    width: 6.4em;
+    height: 7em;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.gato .orelha::after {
+    top: 1.6em;
+    left: 1.7em;
+    width: 3em;
+    height: 5.4em;
+    background: #ffb3c6;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.gato .orelha.esquerda {
+    left: 2.2em;
+    transform: rotate(-14deg);
+}
+
+.gato .orelha.direita {
+    right: 2.2em;
+    transform: rotate(14deg);
+}
+
+/* Três listras na testa */
+.gato .corpo::before {
+    content: "";
+    position: absolute;
+    top: 0.9em;
+    left: 50%;
+    width: 0.7em;
+    height: 2.4em;
+    margin-left: -0.35em;
+    border-radius: 0.4em;
+    background: rgba(0, 0, 0, 0.13);
+
+    box-shadow:
+        -1.6em 0.4em 0 rgba(0, 0, 0, 0.13),
+        1.6em 0.4em 0 rgba(0, 0, 0, 0.13);
+}
+
+/* Nariz de gato */
+.gato .nariz {
+    width: 1.6em;
+    height: 1.1em;
+    margin-left: -0.8em;
+    border-radius: 0.3em;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Bigodes */
+.gato .bigode {
+    display: block;
+    top: 8.2em;
+    width: 3.6em;
+    height: 0.22em;
+    border-radius: 0.2em;
+    background: rgba(43, 45, 66, 0.55);
+    box-shadow: 0 1em 0 rgba(43, 45, 66, 0.55);
+}
+
+.bigode.esquerdo {
+    left: -1.2em;
+    transform: rotate(8deg);
+}
+
+.bigode.direito {
+    right: -1.2em;
+    transform: rotate(-8deg);
+}
+
+/* Rabo comprido */
+.gato .cauda {
+    right: 0.4em;
+    bottom: 2em;
+    width: 2.4em;
+    height: 9em;
+    border-radius: 1.2em;
+    transform: rotate(35deg);
+    transform-origin: bottom center;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.15) 0 22%,
+            transparent 22%
+        ),
+        var(--cor-pet);
+}
+
+.gato.feliz .cauda {
+    animation: abanar 1s ease-in-out infinite;
+}
+
+
+/* COELHO: orelhas compridas, dentinhos e pompom */
+.coelho .orelha {
+    top: -0.5em;
+    width: 4em;
+    height: 10em;
+    border-radius: 50%;
+}
+
+.coelho .orelha::after {
+    top: 1.2em;
+    left: 1em;
+    width: 2em;
+    height: 7em;
+    border-radius: 50%;
+    background: #ffb3c6;
+}
+
+.coelho .orelha.esquerda {
+    left: 4.5em;
+    transform: rotate(-12deg);
+}
+
+.coelho .orelha.direita {
+    right: 4.5em;
+    transform: rotate(12deg);
+}
+
+.coelho .nariz {
+    width: 1.2em;
+    height: 0.8em;
+    margin-left: -0.6em;
+}
+
+/* Dois dentes */
+.coelho .dentes {
+    display: block;
+    top: 8.75em;
+    left: 50%;
+    width: 1.6em;
+    height: 1.3em;
+    margin-left: -0.8em;
+    background: #ffffff;
+    border: 0.2em solid var(--texto);
+    border-top: 0;
+    border-radius: 0 0 0.4em 0.4em;
+}
+
+.coelho .dentes::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0.2em;
+    margin-left: -0.1em;
+    background: var(--texto);
+}
+
+/* Rabinho de pompom */
+.coelho .cauda {
+    right: -0.6em;
+    bottom: 1.4em;
+    width: 3.8em;
+    height: 3.8em;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: inset -0.4em -0.4em 0 rgba(0, 0, 0, 0.08);
+}
+
+
+/* URSINHO: orelhas redondas, focinho e nariz grande */
+.urso .orelha {
+    top: 3em;
+    width: 6em;
+    height: 6em;
+    border-radius: 50%;
+}
+
+.urso .orelha::after {
+    top: 1.4em;
+    left: 1.4em;
+    width: 3.2em;
+    height: 3.2em;
+    border-radius: 50%;
+    background: rgba(255, 245, 230, 0.7);
+}
+
+.urso .orelha.esquerda {
+    left: 2.5em;
+}
+
+.urso .orelha.direita {
+    right: 2.5em;
+}
+
+.urso .focinho {
+    display: block;
+    top: 7.1em;
+    left: 50%;
+    width: 6.4em;
+    height: 4.8em;
+    margin-left: -3.2em;
+    border-radius: 50%;
+    background: rgba(255, 245, 230, 0.75);
+}
+
+.urso .nariz {
+    width: 2em;
+    height: 1.3em;
+    margin-left: -1em;
+    background: var(--texto);
+    border-radius: 50% 50% 45% 45%;
+}
+
+.urso .cauda {
+    right: -0.2em;
+    bottom: 2.2em;
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+    box-shadow: inset -0.4em -0.4em 0 rgba(0, 0, 0, 0.12);
+}
+
+
+/* 12. HUMORES: CADA CLASSE MUDA O ROSTO */
+
+/* Feliz */
+.feliz .boca {
+    height: 2.4em;
+    background: #e85d75;
+}
+
+/* Faminto */
+.faminto .boca {
+    width: 2.6em;
+    height: 2.6em;
+    margin-left: -1.3em;
+    border: 0.4em solid var(--texto);
+    border-radius: 50%;
+    background: #e85d75;
+}
+
+/* Entediado e sujo */
+.entediado .boca,
+.sujo .boca {
+    top: 9.9em;
+    border: 0.4em solid var(--texto);
+    border-bottom: 0;
+    border-radius: 3em 3em 0 0;
+}
+
+/* Cansado */
+.cansado .olho {
+    top: 6.6em;
+    height: 1.4em;
+    border-radius: 0 0 2em 2em;
+}
+
+.cansado .boca {
+    height: 0;
+    border-radius: 0;
+}
+
+/* Dormindo */
+.dormindo .olho {
+    top: 6.6em;
+    height: 0.5em;
+    border-radius: 0.5em;
+}
+
+.dormindo .olho::after,
+.cansado .olho::after {
+    display: none;
+}
+
+.dormindo .boca {
+    width: 1.6em;
+    height: 1.6em;
+    margin-left: -0.8em;
+    border: 0.4em solid var(--texto);
+    border-radius: 50%;
+}
+
+/* Manchas de sujeira */
+.sujo .corpo::after {
+    content: "";
+    position: absolute;
+    bottom: 2.5em;
+    left: 3em;
+    width: 3em;
+    height: 2em;
+    border-radius: 50%;
+    background: #8d6e63;
+    opacity: 0.7;
+
+    box-shadow:
+        9em -1em 0 -0.4em #8d6e63,
+        5em 1em 0 -0.6em #8d6e63;
+}
+
+
+/* ANIMAÇÕES DO HUMOR */
+.feliz,
+.normal {
+    animation: quicar 1.4s ease-in-out infinite;
+}
+
+.dormindo {
+    animation: respirar 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.pet.mini,
+.pet.mini .cauda {
+    animation: none;
+}
+
+/* Animação de quicar */
+@keyframes quicar {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-1.5em);
+    }
+}
+
+/* Animação de respirar */
+@keyframes respirar {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05, 0.96);
+    }
+}
+
+/* Animação de abanar */
+@keyframes abanar {
+    0%,
+    100% {
+        transform: rotate(25deg);
+    }
+
+    50% {
+        transform: rotate(45deg);
+    }
+}
+
+
+/* 13. INTERAÇÕES: APARECEM DEPOIS DE UM CUIDADO */
+.interacao {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.interacao span {
+    display: none;
+    position: absolute;
+}
+
+/* Classes do cenário */
+.comendo .tigela,
+.banhando .chuveiro,
+.banhando .gotas,
+.banhando .espuma,
+.banhando .bolhas,
+.brincando .bola,
+.comendo .som,
+.banhando .som,
+.brincando .som {
+    display: block;
+}
+
+
+/* COMER: TIGELA COM RAÇÃO */
+.tigela {
+    bottom: 36px;
+    left: max(10px, calc(50% - 195px));
+    width: 96px;
+    height: 40px;
+    background: #e85d75;
+    border-radius: 0 0 48px 48px;
+    box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.15);
+
+    animation:
+        surgir 0.4s ease-out,
+        sumir 0.5s 3.6s forwards;
+}
+
+/* Ração */
+.tigela::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    bottom: 38px;
+    width: 76px;
+    height: 22px;
+    border-radius: 40px 40px 0 0;
+
+    background:
+        radial-gradient(circle, #7a4a20 2px, transparent 3px)
+        0 0 / 10px 8px,
+        #b5763c;
+
+    transform-origin: bottom;
+    animation: acabar 3s steps(4) forwards;
+}
+
+.comendo .pet {
+    animation: mastigar 0.4s ease-in-out 8;
+    transform-origin: bottom center;
+}
+
+
+/* BANHO: CHUVEIRO, GOTAS E BOLHAS */
+.chuveiro {
+    bottom: 320px;
+    left: 50%;
+    width: 90px;
+    height: 22px;
+    margin-left: -45px;
+    background: #b8c4d6;
+    border-radius: 22px 22px 6px 6px;
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.12);
+
+    animation:
+        surgir 0.4s ease-out,
+        sumir 0.5s 3.6s forwards;
+}
+
+/* Gotas de água */
+.gotas {
+    bottom: 284px;
+    left: 50%;
+    width: 9px;
+    height: 16px;
+    margin-left: -38px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: #2f8fe8;
+
+    box-shadow:
+        18px 14px #2f8fe8,
+        36px 2px #2f8fe8,
+        54px 16px #2f8fe8,
+        72px 4px #2f8fe8,
+        9px 34px #2f8fe8,
+        45px 36px #2f8fe8,
+        63px 30px #2f8fe8;
+
+    animation: chover 0.6s linear 6 forwards;
+}
+
+/* Espuma */
+.espuma {
+    bottom: 222px;
+    left: 50%;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow:
+        -26px 8px 0 -2px #ffffff,
+        26px 8px 0 -2px #ffffff,
+        -48px 18px 0 -6px #ffffff,
+        48px 18px 0 -6px #ffffff,
+        -12px -12px 0 -6px #ffffff,
+        14px -10px 0 -8px #ffffff;
+
+    animation:
+        surgir 0.6s ease-out,
+        sumir 0.6s 3.4s forwards;
+}
+
+/* Bolhas */
+.bolhas {
+    bottom: 110px;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    margin-left: -130px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    border: 3px solid #8ecbff;
+
+    box-shadow:
+        220px -40px 0 -4px #8ecbff,
+        50px -150px 0 2px #b9e0ff,
+        190px -160px 0 -2px #8ecbff,
+        30px 30px 0 -6px #b9e0ff,
+        240px 40px 0 0 #b9e0ff;
+
+    animation: subir 1.8s ease-in 2 forwards;
+}
+
+.banhando .pet {
+    animation: balancar 0.3s ease-in-out 10;
+    transform-origin: bottom center;
+}
+
+
+/* BRINCAR: BOLINHA QUE QUICA PELO CHÃO */
+.bola {
+    bottom: 40px;
+    left: 8%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        #ff6f91 0 40%,
+        #ffffff 40% 60%,
+        #6c4ab6 60%
+    );
+
+    box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.15);
+
+    animation:
+        rolar 3s ease-in-out forwards,
+        sumir 0.4s 3.2s forwards;
+}
+
+.brincando .pet {
+    animation: pular 0.6s ease-out 5;
+}
+
+
+/* ONOMATOPEIA */
+.som {
+    top: 30%;
+    left: 60%;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--roxo-escuro);
+    transform: rotate(-8deg);
+
+    animation:
+        surgir 0.4s ease-out,
+        sumir 0.5s 3s forwards;
+}
+
+.comendo .som::after {
+    content: "Nham nham!";
+}
+
+.banhando .som::after {
+    content: "Splash!";
+}
+
+.brincando .som::after {
+    content: "Iupi!";
+}
+
+
+/* ANIMAÇÕES DAS INTERAÇÕES */
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
+
+@keyframes sumir {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes acabar {
+    to {
+        transform: scaleY(0);
+    }
+}
+
+@keyframes mastigar {
+    50% {
+        transform: scale(1.04, 0.94);
+    }
+}
+
+@keyframes chover {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(110px);
+        opacity: 0;
+    }
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+}
+
+@keyframes balancar {
+    25% {
+        transform: rotate(-4deg);
+    }
+
+    75% {
+        transform: rotate(4deg);
+    }
+}
+
+@keyframes rolar {
+    0% {
+        left: 8%;
+        transform: translateY(0) rotate(0);
+    }
+
+    20% {
+        transform: translateY(-90px) rotate(140deg);
+    }
+
+    40% {
+        transform: translateY(0) rotate(280deg);
+    }
+
+    60% {
+        transform: translateY(-60px) rotate(420deg);
+    }
+
+    80% {
+        transform: translateY(0) rotate(560deg);
+    }
+
+    100% {
+        left: 80%;
+        transform: translateY(0) rotate(720deg);
+    }
+}
+
+@keyframes pular {
+    50% {
+        transform: translateY(-4em);
+    }
+}
+
+
+/* 14. FICHA, ETIQUETAS E MENSAGENS */
+.ficha h1 {
+    font-size: 2.2rem;
+    color: var(--roxo-escuro);
+}
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 12px;
+    list-style: none;
+}
+
+.etiquetas li {
+    background: #ece4ff;
+    color: var(--roxo);
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 99px;
+}
+
+.dados {
+    color: var(--texto-suave);
+    margin: 0 0 12px;
+}
+
+.mensagem {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin: 0 0 16px;
+}
+
+.mensagem.sucesso {
+    background: #e3f7e8;
+    color: #1e7a3f;
+}
+
+.mensagem.aviso {
+    background: #fff1d6;
+    color: #8a5a00;
+}
+
+
+/* 15. BARRAS DE NECESSIDADES */
+.lista-status {
+    padding: 0;
+    margin: 0 0 20px;
+    list-style: none;
+}
+
+.status {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    margin-bottom: 12px;
+}
+
+.status-nome {
+    font-weight: bold;
+}
+
+.status-valor {
+    color: var(--texto-suave);
+}
+
+.barra {
+    grid-column: 1 / -1;
+    display: block;
+    height: 14px;
+    background: #eeeaf7;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.nivel {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+}
+
+.nivel.alto {
+    background: #3bb273;
+}
+
+.nivel.medio {
+    background: #f4b942;
+}
+
+.nivel.baixo {
+    background: #e85d75;
+}
+
+
+/* 16. AÇÕES E LINKS */
+.acoes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.atualizar {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    color: var(--roxo);
+    font-weight: bold;
+}
+
+
+/* 17. DIÁRIO */
+.diario ol {
+    padding: 0;
+    margin: 0 0 16px;
+    list-style: none;
+}
+
+.diario li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.hora {
+    display: inline-block;
+    min-width: 56px;
+    margin-right: 10px;
+    font-weight: bold;
+    color: var(--roxo);
+}
+
+.botao-sair {
+    font: inherit;
+    color: var(--texto-suave);
+    background: transparent;
+    border: 2px solid var(--borda);
+    border-radius: 12px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+
+/* 18. RODAPÉ */
+.rodape {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    padding: 24px 20px 32px;
+}
+
+.rodape p {
+    margin: 4px 0;
+}
+
+
+/* 19. CELULAR: UMA COLUNA SÓ */
+@media (max-width: 760px) {
+
+    .painel {
+        grid-template-columns: 1fr;
+    }
+
+    .apresentacao h1 {
+        font-size: 2rem;
+    }
+
+    .topo-info {
+        display: none;
+    }
+
+}

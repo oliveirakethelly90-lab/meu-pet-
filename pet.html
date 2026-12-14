@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Pede a página de novo a cada 30 segundos -->
+    <meta http-equiv="refresh" content="30">
+
+    <title>{{NOME}} | Pet Virtual</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 1. Cabeçalho com a marca -->
+    <header class="topo">
+
+        <div class="topo-conteudo">
+
+            <span class="marca">
+                Pet <strong>Virtual</strong>
+            </span>
+
+            <span class="topo-info">
+                Cuidando de <strong>{{NOME}}</strong>
+            </span>
+
+        </div>
+
+    </header>
+
+    <main class="container painel">
+
+        <!-- 2. Cenário: o pet é desenhado só com CSS -->
+        <section class="cenario {{CENARIO}} {{EFEITO}}">
+
+            <p class="fala">
+                {{FALA}}
+            </p>
+
+            <div class="pet {{TIPO}} {{COR}} {{HUMOR}} {{FASE}}">
+
+                <span class="cauda"></span>
+
+                <span class="orelha esquerda"></span>
+                <span class="orelha direita"></span>
+
+                <span class="corpo">
+
+                    <span class="olho esquerdo"></span>
+                    <span class="olho direito"></span>
+
+                    <span class="bochecha esquerda"></span>
+                    <span class="bochecha direita"></span>
+
+                    <span class="focinho"></span>
+                    <span class="nariz"></span>
+                    <span class="boca"></span>
+                    <span class="dentes"></span>
+
+                    <span class="bigode esquerdo"></span>
+                    <span class="bigode direito"></span>
+
+                </span>
+
+                <span class="pata esquerda"></span>
+                <span class="pata direita"></span>
+
+            </div>
+
+            <div class="chao"></div>
+
+            <!-- Interações: o CSS só mostra a que combina com {{EFEITO}} -->
+            <div class="interacao">
+
+                <span class="tigela"></span>
+                <span class="chuveiro"></span>
+                <span class="gotas"></span>
+                <span class="espuma"></span>
+                <span class="bolhas"></span>
+                <span class="bola"></span>
+                <span class="som"></span>
+
+            </div>
+
+        </section>
+
+        <!-- 3. Ficha do pet e necessidades -->
+        <section class="ficha">
+
+            <h1>
+                {{NOME}}
+            </h1>
+
+            <ul class="etiquetas">
+
+                <li>{{TIPO_NOME}}</li>
+                <li>{{FASE_NOME}}</li>
+                <li>Humor: {{HUMOR_NOME}}</li>
+
+            </ul>
+
+            <p class="dados">
+
+                Idade: <strong>{{IDADE}}</strong> |
+
+                Cuidados: <strong>{{CUIDADOS}}</strong>
+
+            </p>
+
+            {{MENSAGEM}}
+
+            <ul class="lista-status">
+                {{BARRAS}}
+            </ul>
+
+            <!-- 4. Ações: cada botão envia um valor no campo acao -->
+            <form class="acoes" method="post" action="/acao">
+
+                <button
+                    type="submit"
+                    name="acao"
+                    value="alimentar">
+                    Alimentar
+                </button>
+
+                <button
+                    type="submit"
+                    name="acao"
+                    value="brincar">
+                    Brincar
+                </button>
+
+                <button
+                    type="submit"
+                    name="acao"
+                    value="banho">
+                    Dar banho
+                </button>
+
+                <button
+                    type="submit"
+                    name="acao"
+                    value="dormir">
+                    {{BOTAO_SONO}}
+                </button>
+
+            </form>
+
+            <a class="atualizar" href="/">
+                Atualizar agora
+            </a>
+
+        </section>
+
+        <!-- 5. Diário com os últimos cuidados -->
+        <section class="diario">
+
+            <h2>Diário de cuidados</h2>
+
+            <ol>
+                {{DIARIO}}
+            </ol>
+
+            <form method="post" action="/recomecar">
+
+                <button type="submit" class="botao-sair">
+                    Começar de novo
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- 6. Rodapé -->
+    <footer class="rodape">
+
+        <p>
+            Pet Virtual | Projeto de portfólio do Curso Técnico de
+            Desenvolvimento de Sistemas
+        </p>
+
+        <p>
+            Feito com HTML, CSS e Python. Nenhum dado é salvo.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
